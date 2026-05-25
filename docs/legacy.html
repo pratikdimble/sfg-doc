@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Legacy System – Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="nav-bar text-white p-4">
+        <a href="index.html" class="hover:underline font-semibold">← Back to Home</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="flex-grow p-8 max-w-5xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">🖥️ Legacy System – Master Outline</h1>
+
+        <!-- File Activity Dashboard -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📊 File Activity Dashboard</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Dashboard entry point</strong>: Legacy interface opens directly into the search page with
+                    tabs <em>Arrived File</em> and <em>Search Criteria</em>.</li>
+                <li><strong>Actions</strong>: Replay, Replay All, Redeliver, Redeliver All, Refresh. Legacy created
+                    duplicates; new SMG consolidates with bulk ops and “mark as reviewed”.</li>
+                <li><strong>Advanced Search</strong>: Adds producer/consumer endpoints and organisation filters. Groups:
+                    Arrived, Route, Delivery. Toggle between server and local time zones.</li>
+            </ul>
+        </section>
+
+        <!-- User Profile -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">👤 User Profile</h2>
+            <ul class="list-disc ml-6">
+                <li>Configure notification preferences (email, language).</li>
+                <li>Language applies to notifications and interface (browser language overrides).</li>
+                <li>Password management available.</li>
+            </ul>
+        </section>
+
+        <!-- Participants -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">👥 Participants</h2>
+            <ul class="list-disc ml-6">
+                <li>Entities: Groups, Partners, Communities.</li>
+                <li><strong>Communities</strong>: Logical clusters with shared configs (PGP profiles, keys, protocols).
+                </li>
+            </ul>
+
+            <h3 class="text-xl font-semibold mt-4">🏗️ Community Creation</h3>
+            <ul class="list-disc ml-6">
+                <li>Define: Name, PGP profile, keys, protocols.</li>
+                <li>Select partner types: Initiating/Listening producers.</li>
+                <li>Protocol selection required for listening endpoints.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold mt-4">🏢 Partner Organization</h3>
+            <ul class="list-disc ml-6">
+                <li>Created under a community, inherits restrictions.</li>
+                <li>User creation tied to partner org; roles/permissions not self-editable.</li>
+                <li>Endpoint defined as producer, consumer, or both.</li>
+            </ul>
+        </section>
+
+        <!-- Authentication -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔑 Partner & Endpoint Authentication</h2>
+            <ul class="list-disc ml-6">
+                <li>Initiating → No protocol selection.</li>
+                <li>Listening → Protocol selection required.</li>
+                <li>Authentication via username/password or Authorised User Keys (AUKs).</li>
+                <li>Limitation: One user per trading partner.</li>
+            </ul>
+        </section>
+
+        <!-- Protocols -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🌐 Protocols – FTP vs FTPS</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>FTP</strong>: Simple, no CA certificates.</li>
+                <li><strong>FTPS</strong>: Requires CA certificates and remote profile.</li>
+                <li><strong>PGP step</strong>: Define encryption/signing; keys from profile/repository; secret keys from
+                    PGP profile.</li>
+            </ul>
+        </section>
+
+        <!-- Endpoint Creation -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📂 Endpoint Creation Summary</h2>
+            <ul class="list-disc ml-6">
+                <li>Partner org created → Endpoint defined with roles.</li>
+                <li>Endpoint inherits community restrictions.</li>
+                <li>Configs: protocol, authentication, remote profile, encryption.</li>
+            </ul>
+        </section>
+
+        <!-- Routing Channels -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔀 Routing Channels & Templates</h2>
+            <ul class="list-disc ml-6">
+                <li>Transfers require Routing Channel Template (RCT).</li>
+                <li>Static routing → direct paths; Dynamic → variables/business processes.</li>
+                <li>File operations: rename, regex, remove chars (file names only).</li>
+                <li>Groups: default All partners, or custom producer/consumer groups.</li>
+                <li>Provisioning facts: metadata (limit 10), must start with “NI”.</li>
+            </ul>
+        </section>
+
+        <!-- Producer Config -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📂 Producer Configuration</h2>
+            <ul class="list-disc ml-6">
+                <li>Mailbox path defined in RCT.</li>
+                <li>Static routing → direct path; Dynamic → business processes.</li>
+                <li>File structures: layered (zip → text, etc.).</li>
+                <li>File name patterns via regex.</li>
+            </ul>
+        </section>
+
+        <!-- Consumer Config -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📂 Consumer Configuration</h2>
+            <ul class="list-disc ml-6">
+                <li>Mailbox path defined in RCT.</li>
+                <li>Legacy checkboxes: auto-create mailbox, fallback protocol.</li>
+                <li>Debugging: routing fails if path incorrect; fix via RCT edits.</li>
+            </ul>
+        </section>
+
+        <!-- Legacy Workflow -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔀 Legacy Routing Channel Template Workflow</h2>
+            <ol class="list-decimal ml-6">
+                <li>Create RCT → define producer/consumer mailboxes, file ops.</li>
+                <li>Add groups (default All partners or custom).</li>
+                <li>Add provisioning facts.</li>
+                <li>Define producer file structure (layers, regex).</li>
+                <li>Define consumer file structure (destination, fault tolerance).</li>
+                <li>Save RCT → template ready.</li>
+                <li>Create routing channel → select template, producer, consumer.</li>
+                <li>File transfers visible in activity logs.</li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="nav-bar text-white text-center p-4 mt-8">
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
+    </footer>
+
+</body>
+
+</html>

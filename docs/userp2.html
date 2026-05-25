@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>In Progress</title>
+    <title>Partner & Endpoint Management</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Google Fonts -->
@@ -24,17 +24,88 @@
     </nav>
 
     <!-- Content -->
-    <main class="flex-grow flex items-center justify-center bg-white rounded-lg shadow-lg m-6">
-        <div class="text-center space-y-4">
-            <h1 class="text-3xl font-bold">🚧 Page In Progress</h1>
-            <p class="text-gray-600">This section is currently being developed. Please check back soon!</p>
-            <p class="text-sm text-gray-400 italic">Developed by Pratik Dimble</p>
-        </div>
+    <main class="flex-grow p-8 max-w-4xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">Partner & Endpoint Management</h1>
+
+        <!-- Endpoints -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔗 Partner & Endpoint Management</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Endpoints</strong>: Configurations enabling transfer with other endpoints.
+                    <ul class="list-disc ml-6">
+                        <li>Types: <strong>Producer</strong>, <strong>Consumer</strong>, or <strong>Both</strong></li>
+                        <li>Must always be configured as at least one (producer or consumer)</li>
+                    </ul>
+                </li>
+                <li><strong>Producer types</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Listening producer</li>
+                        <li>Initiating producer</li>
+                    </ul>
+                </li>
+                <li><strong>Consumer types</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Listening consumer</li>
+                        <li>Initiating consumer</li>
+                    </ul>
+                </li>
+                <li><strong>Routing Channel Template (RCT)</strong>: Core mechanism to determine file source and
+                    destination.</li>
+                <li><strong>Runtime variables</strong>: Operators (e.g., <code>$</code>) converted into actual
+                    destinations at runtime.</li>
+            </ul>
+        </section>
+
+        <!-- File Activity Enhancements -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📂 File Activity Enhancements</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>File-level operations</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Renaming operations</li>
+                        <li>File structure layering (e.g., text inside zip, tar, P zip, G zip, PGP, RC)</li>
+                    </ul>
+                </li>
+                <li><strong>Execution order</strong>: Operations run in the order selected.</li>
+                <li><strong>Examples of operations</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Line folding</li>
+                        <li>Line truncation</li>
+                        <li>Strip/remove characters (find & remove)</li>
+                        <li>Replace characters (find & replace)</li>
+                        <li>Line padding replacement (pad empty lines with character)</li>
+                    </ul>
+                </li>
+                <li><strong>Constraints</strong>: Each operation can be applied only once (e.g., character replacement
+                    only once).</li>
+            </ul>
+        </section>
+
+        <!-- Source File Naming -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📝 Source File Naming Structure</h2>
+            <p><strong>Pattern:</strong></p>
+            <pre class="bg-gray-100 p-4 rounded text-sm">
+ZIP(.+)_payment_(.+).zip → TXT(.+)_payment_(.+).txt
+      </pre>
+            <p class="mt-2"><strong>Explanation:</strong></p>
+            <ul class="list-disc ml-6">
+                <li><code>ZIP</code> → matches literal text</li>
+                <li><code>(.+)</code> → capture group 1 (stored as <code>$1</code>)</li>
+                <li><code>_payment_</code> → matches literal text</li>
+                <li><code>(.+)</code> → capture group 2 (stored as <code>$2</code>)</li>
+                <li><code>\.zip</code> → matches “.zip”</li>
+            </ul>
+            <p class="mt-2"><strong>Replacement:</strong></p>
+            <pre class="bg-gray-100 p-4 rounded text-sm">
+TXT$1_payment_$2.txt
+      </pre>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="nav-bar text-white text-center p-4 mt-8">
-        <p class="text-sm italic">Pratik Dimble</p>
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
     </footer>
 
 </body>
