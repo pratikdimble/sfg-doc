@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SFG Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="nav-bar text-white p-4">
+        <a href="index.html" class="hover:underline font-semibold">← Back to Home</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="p-8 max-w-4xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">SFG Concepts & Notes</h1>
+
+        <!-- Producer and Consumer -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Producer and Consumer in SFG</h2>
+            <p><strong>Traditionally:</strong></p>
+            <ul class="list-disc ml-6">
+                <li><strong>Producer</strong> → Sends files</li>
+                <li><strong>Consumer</strong> → Receives files</li>
+            </ul>
+            <p class="mt-4">In <span class="accent font-semibold">Sterling File Gateway (SFG)</span>, the concept is
+                treated differently.</p>
+            <p class="mt-2">A <strong>Producer</strong> or <strong>Consumer</strong> can be:</p>
+            <ul class="list-disc ml-6">
+                <li>A mailbox</li>
+                <li>A folder</li>
+                <li>A path</li>
+            </ul>
+            <h3 class="text-xl font-semibold mt-4">File Flow</h3>
+            <ol class="list-decimal ml-6">
+                <li>The producer sends files to the gateway.</li>
+                <li>SFG performs the required operations or processing.</li>
+                <li>The files are then delivered to the consumer mailbox/folder.</li>
+            </ol>
+            <p class="mt-4">A single source mailbox/folder can distribute files to multiple mailboxes or folders.</p>
+        </section>
+
+        <!-- Boxmart -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Boxmart</h2>
+            <p>Used to:</p>
+            <ul class="list-disc ml-6">
+                <li>View and update organization details</li>
+                <li>Add users</li>
+                <li>Assign roles and permissions</li>
+            </ul>
+        </section>
+
+        <!-- Resources -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Resources</h2>
+            <ul class="list-disc ml-6">
+                <li>Users</li>
+                <li>Keys</li>
+                <li>Certificates</li>
+                <li>Trading partners</li>
+            </ul>
+            <h3 class="text-xl font-semibold mt-4">Resource Migration</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Move</strong> → Within Org 2.0 to Org 2.0</li>
+                <li><strong>Migrate</strong> → From Org 1.0 to Org 2.0</li>
+            </ul>
+            <h3 class="text-xl font-semibold mt-4">Validation Before Migration</h3>
+            <ul class="list-disc ml-6">
+                <li>Validate that existing flows/connections are not impacted.</li>
+                <li>Ensure the resource continues to work properly.</li>
+                <li>If moving the resource may stop functionality, block the move and provide a reason.</li>
+            </ul>
+        </section>
+
+        <!-- Integration Activities -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Integration Activities</h2>
+            <ul class="list-disc ml-6">
+                <li>Monitoring</li>
+                <li>Debugging</li>
+                <li>Configuration</li>
+                <li>Optimization</li>
+            </ul>
+        </section>
+
+        <!-- Producer Types -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Producer Types</h2>
+            <h3 class="text-xl font-semibold mt-2">1. Initialized Producer</h3>
+            <p>Sends files to the gateway</p>
+            <h3 class="text-xl font-semibold mt-2">2. Listening Producer</h3>
+            <p>Retrieves files from a server</p>
+        </section>
+
+        <!-- Consumer -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Consumer</h2>
+            <ul class="list-disc ml-6">
+                <li>Retrieves files</li>
+                <li>Sends/distributes files to destination systems</li>
+            </ul>
+        </section>
+
+        <!-- Certificates -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Certificates</h2>
+            <ul class="list-disc ml-6">
+                <li>Created</li>
+                <li>Uploaded</li>
+            </ul>
+        </section>
+
+        <!-- Core Areas -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Core Areas</h2>
+            <h3 class="text-xl font-semibold mt-2">1. Resource Migration</h3>
+            <ul class="list-disc ml-6">
+                <li>Migration of resources between organizations/environments</li>
+                <li>Includes users, trading partners, keys, certificates, etc.</li>
+                <li>Validation is required before migration to ensure:
+                    <ul class="list-disc ml-6">
+                        <li>Existing flows/connections are not impacted</li>
+                        <li>Resources continue working properly after migration</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3 class="text-xl font-semibold mt-2">2. Protocol Support & PGP Keys</h3>
+            <ul class="list-disc ml-6">
+                <li>Support for different communication protocols</li>
+                <li>Management of PGP keys for secure file transfer and encryption</li>
+            </ul>
+        </section>
+
+        <!-- RCT -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Real Heart of the System – RCT</h2>
+            <ul class="list-disc ml-6">
+                <li>Partner Management</li>
+                <li>Endpoint Management</li>
+            </ul>
+            <p class="mt-2">It is the core area responsible for managing trading partners and their
+                connectivity/endpoints.</p>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="nav-bar text-white text-center p-4 mt-8">
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
+    </footer>
+
+</body>
+
+</html>

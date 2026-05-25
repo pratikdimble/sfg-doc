@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PGP Keys & Protocol Support</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="nav-bar text-white p-4">
+        <a href="index.html" class="hover:underline font-semibold">← Back to Home</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="p-8 max-w-4xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">PGP Keys & Protocol Support</h1>
+
+        <!-- Keys Management -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔑 Keys Management</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Native public keys</strong>: Always uploaded, cannot be created. Upload can contain a single
+                    key or a key ring.</li>
+                <li><strong>Native secret keys</strong>: Private/secret keys, option to import expired or not.</li>
+                <li><strong>Expired keys</strong>: Option to view expired for both native secret and native public keys.
+                </li>
+                <li><strong>Partner public keys</strong>: You never have access to partner secret/private keys. Partners
+                    share public keys for decryption or signing, which can then be verified.</li>
+            </ul>
+        </section>
+
+        <!-- Protocols Supported -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🌐 Protocols Supported</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Connect Direct (CD)</strong> – native SFG protocol</li>
+                <li><strong>AWS S3</strong></li>
+                <li><strong>FTP</strong></li>
+                <li><strong>FTPS</strong></li>
+                <li><strong>MQFTE</strong></li>
+                <li><strong>Custom protocols</strong></li>
+            </ul>
+        </section>
+
+        <!-- Roles and Permissions -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">👥 Roles and Permissions</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Permissions</strong>: Atomic unit.</li>
+                <li><strong>Roles</strong>: Formed by permissions.</li>
+                <li><strong>Custom roles</strong>: Roles + ad hoc permissions.</li>
+            </ul>
+        </section>
+
+        <!-- File Flow -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📂 File Flow in SFG</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>SFG as middleman</strong>: Consumer never exposed to producer.</li>
+                <li>Producer can send files to multiple consumers via one folder.</li>
+                <li>SFG decides recipient, timing, and protocol.</li>
+                <li><strong>Inbound</strong>: Receiving files.</li>
+                <li><strong>Outbound</strong>: Sending files.</li>
+                <li><strong>Encrypted files</strong>: Consumer provides public key → shared with SFG → used to encrypt
+                    files at destination.</li>
+            </ul>
+        </section>
+
+        <!-- Validation Levels -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">✅ Validation Levels</h2>
+            <ol class="list-decimal ml-6">
+                <li><strong>Field-level validation</strong>: Each field checked; next button enabled only if passed.
+                </li>
+                <li><strong>Form-level validation</strong>: Configuration-level checks for the whole page.</li>
+                <li><strong>API validation</strong>: Final validation layer.</li>
+            </ol>
+        </section>
+
+        <!-- Producer and Protocols -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📤 Producer and Protocols</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Initiating producer</strong>: Producer connects to SFG and places files.</li>
+                <li><strong>Protocols availability</strong>: Only when listening, not initiating.</li>
+            </ul>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="nav-bar text-white text-center p-4 mt-8">
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SFG Concepts Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="nav-bar text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">Sterling File Gateway</h1>
+        <span class="text-sm">SFG Concepts Portal</span>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white shadow-md rounded-lg max-w-5xl mx-auto mt-8 p-8 text-center">
+        <h2 class="text-3xl font-bold mb-4">Welcome to the SFG Concepts Portal</h2>
+        <p class="text-gray-700 mb-4">
+            Explore detailed notes on <span class="accent">Resource Migration</span>,
+            <span class="accent">PGP Keys</span>, <span class="accent">User Management</span>,
+            and more. Each section is modular, styled consistently, and easy to share.
+        </p>
+        <p class="text-gray-500">Select a topic below to dive into the details.</p>
+        <p class="text-sm text-gray-400 italic">Developed by Pratik Dimble</p>
+    </header>
+
+    <!-- Grid of Cards -->
+    <main class="max-w-6xl mx-auto p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="admin.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">1. SFG Admin</h3>
+            <p class="text-gray-600">Resource Migration, Access Control, Certificates.</p>
+        </a>
+
+        <a href="pgp.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">2. PGP Keys</h3>
+            <p class="text-gray-600">Keys management and protocol support.</p>
+        </a>
+
+        <a href="partner.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">3. Partner Mgmt</h3>
+            <p class="text-gray-600">Endpoint management and file activity.</p>
+        </a>
+
+        <a href="mailbox.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">4. Global Mailbox</h3>
+            <p class="text-gray-600">Integration, import/export, reports.</p>
+        </a>
+
+        <a href="user.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">5. User Mgmt</h3>
+            <p class="text-gray-600">4-Eyed principle, role management.</p>
+        </a>
+
+        <a href="userp2.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">6. User Mgmt P2</h3>
+            <p class="text-gray-600">Filters, logging, file exchange config.</p>
+        </a>
+
+        <a href="migration.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">7. Resource Migration</h3>
+            <p class="text-gray-600">Validation, CA certificates, partner keys.</p>
+        </a>
+
+        <a href="logging.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">8. Logging & Audit</h3>
+            <p class="text-gray-600">Notifications, purge, audit trails.</p>
+        </a>
+
+        <a href="dashboard.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">9. Dashboard</h3>
+            <p class="text-gray-600">System overview, KPIs, file flow diagram.</p>
+        </a>
+
+        <a href="externalpgp.html" class="bg-white rounded-lg shadow hover:shadow-lg p-6 block">
+            <h3 class="text-xl font-semibold mb-2">10. External PGP</h3>
+            <p class="text-gray-600">SSH key grabber, consumer file layer.</p>
+        </a>
+    </main>
+    <!-- Footer -->
+    <footer class="nav-bar text-white text-center p-4 mt-8">
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Global Mailbox Integration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="nav-bar text-white p-4">
+        <a href="index.html" class="hover:underline font-semibold">← Back to Home</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="flex-grow p-8 max-w-4xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">Global Mailbox Integration</h1>
+
+        <!-- Global Mailbox -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📬 Global Mailbox Integration</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Mailbox</strong>: A folder assigned to every user in My File Gateway.</li>
+                <li><strong>My File Gateway vs Sterling File Gateway</strong>: Two parts of the same system.</li>
+                <li><strong>Global vs Legacy mailbox</strong>: Accessible via My File Gateway.</li>
+                <li><strong>Global Mailbox access</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Requires B2BI interface.</li>
+                        <li>Subscription-based, purchased separately.</li>
+                        <li>Accessible only through Global Mailbox Management Tool in B2BI.</li>
+                    </ul>
+                </li>
+                <li><strong>Virtual root</strong>: Root directory assigned at user creation.
+                    <ul class="list-disc ml-6">
+                        <li>Cannot be changed once created.</li>
+                        <li>Can be transformed from traditional → global (one way only).</li>
+                    </ul>
+                </li>
+                <li><strong>Global mailbox toggle</strong>: UI option to assign users to global mailboxes.</li>
+                <li><strong>Limitations</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Global mailbox cannot send files to traditional mailboxes.</li>
+                        <li>Traditional producers can send files to both global and traditional consumers.</li>
+                        <li>Endpoint, mailbox, and user can only access one type (global or traditional).</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Import/Export -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📥 Import/Export Functionality</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Structural differences</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Old SFG had no concept of endpoints.</li>
+                        <li>New SFG introduces endpoints → resources not always compatible.</li>
+                    </ul>
+                </li>
+                <li><strong>Import</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Available only for default organization user.</li>
+                        <li>Requires exported file (from B2BI or SFG 2.0).</li>
+                        <li>Passphrase required if file is encrypted or contains sensitive data.</li>
+                        <li>Shows list of compatible resources.</li>
+                        <li>Running log displayed during import.</li>
+                    </ul>
+                </li>
+                <li><strong>Export</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Formats: XML or installation bundle.</li>
+                        <li>Tag-based filtering available.</li>
+                        <li>Select resources and dependencies.</li>
+                        <li>Passphrase required for sensitive data (e.g., user with host key).</li>
+                        <li>Running log displayed during export.</li>
+                        <li>Progress can succeed or fail with error messages.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Reports -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📊 Reports</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Report generation</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>One-time activity, not schedulable.</li>
+                        <li>Contains logs of items accessible via inheritance.</li>
+                        <li>Criteria-based selection for report content.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="nav-bar text-white text-center p-4 mt-8">
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
+    </footer>
+
+</body>
+
+</html>
