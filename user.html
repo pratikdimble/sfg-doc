@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Management – 4-Eyed Principle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="nav-bar text-white p-4">
+        <a href="index.html" class="hover:underline font-semibold">← Back to Home</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="flex-grow p-8 max-w-4xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">User Management – 4-Eyed Principle (4EP)</h1>
+
+        <!-- 4EP Section -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">👤 4-Eyed Principle (4EP)</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Definition</strong>: Security precaution requiring approval from two independent entities
+                    before changes are applied.</li>
+                <li><strong>Scope</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Applies to <strong>user edits</strong> (roles, permissions).</li>
+                        <li>Triggered when assigning/removing a role or permission from an existing user.</li>
+                        <li>Not triggered when creating a new role.</li>
+                    </ul>
+                </li>
+                <li><strong>Approval workflow</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Change must be approved by another administrator or super user.</li>
+                        <li>Admin can <strong>approve</strong> (change proceeds) or <strong>decline</strong> (change
+                            rolls back, no history kept).</li>
+                        <li>First action (approve/decline) determines outcome.</li>
+                    </ul>
+                </li>
+                <li><strong>UI behavior</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Filter available for resources/users awaiting 4EP approval.</li>
+                        <li>Actions visible only to users with elevated permissions.</li>
+                    </ul>
+                </li>
+                <li><strong>Actions under 4EP</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Edit user</li>
+                        <li>Clone user</li>
+                        <li>Disable user</li>
+                        <li>Delete user</li>
+                        <li>Reset password (does <strong>not</strong> require 4EP)</li>
+                    </ul>
+                </li>
+                <li><strong>Inheritance</strong>: Effective roles and permissions determine what actions are visible.
+                </li>
+                <li><strong>Org hierarchy</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Typically approval goes to a manager, but in some orgs no manager exists.</li>
+                        <li>Any user with permissions can edit another user’s roles/permissions while awaiting approval.
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Role Management Section -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🎭 Role Management</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Roles</strong>: Collections of permissions assigned to users.</li>
+                <li><strong>Permissions</strong>: Atomic units of access control.</li>
+                <li><strong>Custom roles</strong>: Roles + ad hoc permissions.</li>
+                <li><strong>4EP trigger in role management</strong>:
+                    <ul class="list-disc ml-6">
+                        <li>Triggered when a role or permission is <strong>assigned/removed</strong> from a user.</li>
+                        <li><strong>Example</strong>: User “Bidhan” created with operator-level permission → later
+                            assigned a custom role → triggers 4EP.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="nav-bar text-white text-center p-4 mt-8">
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
+    </footer>
+
+</body>
+
+</html>
