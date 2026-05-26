@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>In Progress</title>
+    <title>Logging, Audit & Notifications</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Google Fonts -->
@@ -24,12 +24,169 @@
     </nav>
 
     <!-- Content -->
-    <main class="flex-grow flex items-center justify-center bg-white rounded-lg shadow-lg m-6">
-        <div class="text-center space-y-4">
-            <h1 class="text-3xl font-bold">🚧 Page In Progress</h1>
-            <p class="text-gray-600">This section is currently being developed. Please check back soon!</p>
-            <p class="text-sm text-gray-400 italic">Developed by Pratik Dimble</p>
-        </div>
+    <main class="flex-grow p-8 max-w-5xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">🔍 Logging, Audit, Notifications & Purge</h1>
+
+        <!-- Auditing Overview -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">Auditing Overview</h2>
+            <ul class="list-disc ml-6">
+                <li>Tracks creation, modification, deletion of system resources.</li>
+                <li>Audit data stored in <strong>AUDIT_ADMIN</strong> table.</li>
+                <li>Monitors resource changes, user activities, lock operations, administrative actions.</li>
+                <li>Provides audit logs, system logs, and event logs for accountability.</li>
+            </ul>
+        </section>
+
+        <!-- Event Logs -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🧾 Event Logs & System Logs</h2>
+            <ul class="list-disc ml-6">
+                <li>Configured at multiple node levels (Node One, Two, Three).</li>
+                <li>Logs categorized by event type, authentication activity, system actions, trading partner activity.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Authentication Logs -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔐 Authentication & Login Logs</h2>
+            <ul class="list-disc ml-6">
+                <li>Search logs for failed logins, authentication attempts, user-specific events.</li>
+                <li>Logging status: ON (events recorded) / OFF (not captured).</li>
+                <li>0 KB logs → No events recorded or logging disabled.</li>
+            </ul>
+        </section>
+
+        <!-- SFG & B2BI -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🖥️ SFG and B2BI Logging Relationship</h2>
+            <p>B2BI owns logging infrastructure. SFG pulls and organizes log data from B2BI for admins to analyze issues
+                and ensure accountability.</p>
+        </section>
+
+        <!-- AUDIT_ADMIN -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📂 AUDIT_ADMIN Table</h2>
+            <ul class="list-disc ml-6">
+                <li>Stores administrative activity records.</li>
+                <li>Tracks operation time, resource name, operation type, user ID, archive date.</li>
+                <li>Records lock acquisition/release via Lock Manager.</li>
+            </ul>
+        </section>
+
+        <!-- Audit Log Structure -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📊 Audit Log Structure</h2>
+            <ul class="list-disc ml-6">
+                <li>Action Type (ACTION_TYPE)</li>
+                <li>Action Value (ACTION_VALUE)</li>
+                <li>Principal (PRINCIPAL)</li>
+                <li>Resource Name (OBJECT_NAME)</li>
+                <li>Resource Type (OBJECT_TYPE)</li>
+                <li>Time (TIME)</li>
+            </ul>
+        </section>
+
+        <!-- Trading Partner Events -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🌐 Trading Partner Event Logging</h2>
+            <p>S3 protocol events generate logs for file uploads/downloads, authentication attempts, and exchange status
+                events.</p>
+        </section>
+
+        <!-- Admin Audit Reports -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📊 Admin-Audit Reports</h2>
+            <ol class="list-decimal ml-6">
+                <li>Go to Administration → Operations → Reports.</li>
+                <li>Select Admin Audit report type.</li>
+                <li>Choose source: AdminAuditByObjectType or AdminAuditByPrincipal.</li>
+                <li>Execute report → Admin-Audit Report displayed.</li>
+            </ol>
+        </section>
+
+        <!-- Resources Tracked -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🧩 Resources Tracked by Auditing</h2>
+            <ul class="list-disc ml-6">
+                <li>Administrative: Accounts, communities, schedules, trading partner data.</li>
+                <li>Security: Certificates, tokens, SSH resources, PGP profiles.</li>
+                <li>Web/Integration: Web services, WSDL, XML schemas, maps, mailboxes.</li>
+                <li>Routing/Connectivity: Proxy policies, perimeter servers, SWIFTNet rules.</li>
+            </ul>
+        </section>
+
+        <!-- Notifications -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📬 Notifications</h2>
+            <ul class="list-disc ml-6">
+                <li>Configured per user profile.</li>
+                <li>Email alerts for events.</li>
+                <li>Language preferences (interface + notifications).</li>
+                <li>Browser language overrides system language.</li>
+            </ul>
+        </section>
+
+        <!-- Purge Jobs -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🧹 Purge & Scheduled Jobs</h2>
+            <ul class="list-disc ml-6">
+                <li>Automated tasks for maintenance.</li>
+                <li>Remove unused/orphaned data.</li>
+                <li>Prevent performance degradation.</li>
+                <li>Configured via schedulerConfigUtility.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold mt-4">📋 Types of Purge Jobs</h3>
+            <ul class="list-disc ml-6">
+                <li>MessagePurgeJob → Deletes incomplete/unreferenced messages.</li>
+                <li>PayloadPurgeJob → Deletes orphaned payloads.</li>
+                <li>UserPurgeJob → Removes obsolete user entries.</li>
+                <li>Event Purge Jobs → UNPROCESSED, PROCESSING, COMPLETE, FAILED events.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold mt-4">🔁 Event Reprocessing Jobs</h3>
+            <ul class="list-disc ml-6">
+                <li>ResendFilteredEventsJob → Re-sends events based on filters.</li>
+                <li>ReEvaluateEventRuleJob → Reevaluates rules, resends matching events.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold mt-4">⚙️ Scheduler Utility Commands</h3>
+            <ul class="list-disc ml-6">
+                <li>listJobs → Show all jobs.</li>
+                <li>showJobConfig → Display job parameters.</li>
+                <li>updateJobConfig → Update job configuration.</li>
+                <li>updateTriggerConfig → Update trigger schedule/frequency.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold mt-4">📅 Scheduling & Performance</h3>
+            <ul class="list-disc ml-6">
+                <li>Jobs scheduled daily, weekly, monthly, or custom times.</li>
+                <li>Regular purge ensures stability, faster processing, reduced stale data.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold mt-4">🗑️ Types of Data Purged</h3>
+            <ul class="list-disc ml-6">
+                <li>Messages: incomplete/unreferenced.</li>
+                <li>Payloads: orphaned payloads.</li>
+                <li>Mailboxes: without parent references.</li>
+                <li>System artifacts: unused/invalid.</li>
+                <li>Events: purged by status.</li>
+            </ul>
+        </section>
+
+        <!-- References -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📖 References</h2>
+            <ul class="list-disc ml-6">
+                <li><a href="https://www.ibm.com/docs/en/b2b-integrator/6.2.2?topic=operations-auditing" target="_blank"
+                        class="accent hover:underline">IBM Docs – Auditing</a></li>
+                <li><a href="https://www.ibm.com/docs/en/b2b-integrator/6.2.2?topic=overview-scheduler" target="_blank"
+                        class="accent hover:underline">IBM Docs – Scheduler Overview</a></li>
+            </ul>
+        </section>
+
     </main>
 
     <!-- Footer -->
