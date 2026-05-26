@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>In Progress</title>
+    <title>User Management P2 – Master Outline</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Google Fonts -->
@@ -19,22 +19,92 @@
 <body class="flex flex-col min-h-screen">
 
     <!-- Navbar -->
-    <nav class="nav-bar text-white p-4">
+    <nav class="nav-bar text-white p-4 flex justify-between items-center">
         <a href="index.html" class="hover:underline font-semibold">← Back to Home</a>
+        <span class="text-sm">SFG Concepts Portal</span>
     </nav>
 
     <!-- Content -->
-    <main class="flex-grow flex items-center justify-center bg-white rounded-lg shadow-lg m-6">
-        <div class="text-center space-y-4">
-            <h1 class="text-3xl font-bold">🚧 Page In Progress</h1>
-            <p class="text-gray-600">This section is currently being developed. Please check back soon!</p>
-            <p class="text-sm text-gray-400 italic">Developed by Pratik Dimble</p>
-        </div>
+    <main class="flex-grow p-8 max-w-5xl mx-auto bg-white rounded-lg shadow-lg mt-6 space-y-8">
+        <h1 class="text-3xl font-bold mb-4">👤 User Management P2</h1>
+
+        <!-- Filters -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔍 Filters in User Management</h2>
+            <ul class="list-disc ml-6">
+                <li>View users with <strong>failed logins</strong>.</li>
+                <li>Find users by <strong>role</strong>.</li>
+                <li>Find users who have <strong>not logged in in the last 30 days</strong>.</li>
+            </ul>
+            <p class="mt-2"><strong>Transactional vs Non-Transactional screens</strong>:</p>
+            <ul class="list-disc ml-6">
+                <li>Non-transactional → View-only filters (e.g., failed logins, role-based views).</li>
+                <li>Transactional → Update status/actions (e.g., disable user, reset password).</li>
+            </ul>
+        </section>
+
+        <!-- Logging & Audit -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📜 Logging & Audit</h2>
+            <ul class="list-disc ml-6">
+                <li>Audit events: Username login/logout, file edit, file exchange, file debug, password change.</li>
+                <li>Logging levels: Define detail level for each event type.</li>
+                <li>Purpose: Ensures traceability and compliance for user actions.</li>
+            </ul>
+        </section>
+
+        <!-- File Exchange -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📂 File Exchange Configuration</h2>
+            <ul class="list-disc ml-6">
+                <li><strong>Trading partner (legacy SMG)</strong>: Includes email, phone, address, time zone, protocol
+                    configs. Components: producer, consumer, and RCT.</li>
+                <li><strong>Endpoints</strong>: Combination of multiple configurations (SSH remote profiles, PGP keys,
+                    private keys, user identity keys).</li>
+            </ul>
+        </section>
+
+        <!-- PGP Keys -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">🔑 PGP Keys</h2>
+            <ul class="list-disc ml-6">
+                <li>Key pairs: Public (encryption/verification) & Private (decryption/signing).</li>
+                <li>PGP profiles: Secret keys contained inside a profile; profiles can include multiple keys.</li>
+                <li>Master vs Subkey: Master can certify/sign/encrypt/authenticate; Subkey requires parent master.</li>
+                <li>Key generation: RSA/DSA algorithms; define name, password, expiry, usage toggles. Expired keys
+                    remain but fail decryption.</li>
+                <li>Exchange scenario: Sender signs with private key + encrypts with recipient’s public key. Recipient
+                    verifies with sender’s public key + decrypts with their private key.</li>
+            </ul>
+        </section>
+
+        <!-- Resource Migration -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📦 Resource Migration</h2>
+            <ul class="list-disc ml-6">
+                <li>Endpoints = combination of multiple resources (SSH profiles, PGP keys, private keys, user identity
+                    keys).</li>
+                <li>Migration possible only if all resources can move.</li>
+                <li>Inherited resources → easier migration.</li>
+                <li>Non-movable resources → migration fails.</li>
+            </ul>
+        </section>
+
+        <!-- CA Certificates -->
+        <section>
+            <h2 class="text-2xl font-semibold mb-2">📜 CA Certificates</h2>
+            <ul class="list-disc ml-6">
+                <li>Required for FTPS connections.</li>
+                <li>Not required for FTP.</li>
+                <li>Stored and referenced in endpoint configuration.</li>
+                <li>Ensure secure encrypted communication with trusted certificate authorities.</li>
+            </ul>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="nav-bar text-white text-center p-4 mt-8">
-        <p class="text-sm italic">Pratik Dimble</p>
+        <p class="text-sm italic">Developed by Pratik Dimble</p>
     </footer>
 
 </body>
